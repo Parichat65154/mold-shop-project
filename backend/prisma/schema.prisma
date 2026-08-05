@@ -1,0 +1,104 @@
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  username  String   @unique
+  password  String
+  name      String
+  role             String            @default("USER")
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+  partTransactions PartTransaction[]
+}
+
+model Machine {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique
+  name        String
+  description String?
+  molds       Mold[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Location {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  molds       Mold[]
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Mold {
+  id              Int           @id @default(autoincrement())
+  moldCode        String        @unique
+  moldName        String
+  customer        String
+  machineId       Int
+  machine         Machine       @relation(fields: [machineId], references: [id])
+  locationId      Int
+  location        Location      @relation(fields: [locationId], references: [id])
+  status            String        @default("ACTIVE")
+  lastMaintenance   DateTime?
+  nextMaintenance   DateTime?
+  repairCompletedAt DateTime?
+  remark            String?
+  maintenanceLogs Maintenance[]
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model Maintenance {
+  id        Int      @id @default(autoincrement())
+  moldId    Int
+  mold      Mold     @relation(fields: [moldId], references: [id], onDelete: Cascade)
+  date      DateTime @default(now())
+  handler   String
+  details   String
+  cost      Float    @default(0.0)
+  imageUrl  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model KpiSetting {
+  id           Int      @id @default(autoincrement())
+  name         String   @unique
+  target       String
+  currentValue String
+  status       String   @default("GOOD") // e.g., GOOD, PENDING, BAD
+  updatedAt    DateTime @updatedAt
+}
+
+model Part {
+  id           Int               @id @default(autoincrement())
+  partCode     String            @unique
+  name         String
+  description  String?
+  quantity     Int               @default(0)
+  unit         String            @default("pcs")
+  minStock     Int               @default(5)
+  transactions PartTransaction[]
+  createdAt    DateTime          @default(now())
+  updatedAt    DateTime          @updatedAt
+}
+
+model PartTransaction {
+  id        Int      @id @default(autoincrement())
+  partId    Int
+  part      Part     @relation(fields: [partId], references: [id], onDelete: Cascade)
+  type      String   // "IN" (restock) or "OUT" (withdraw)
+  quantity  Int
+  userId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  remark    String?
+  createdAt DateTime @default(now())
+}
