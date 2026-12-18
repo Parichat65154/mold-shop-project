@@ -32,7 +32,7 @@ const Register = ({ onSwitchToLogin }) => {
     if (res.error) {
       setError(res.error);
     } else {
-      setSuccess('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ');
+      setSuccess('สมัครสมาชิกสำเร็จ! กรุณารอผู้ดูแลระบบอนุมัติก่อนเข้าสู่ระบบ');
       setTimeout(() => {
         onSwitchToLogin();
       }, 2000);

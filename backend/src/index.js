@@ -13,12 +13,27 @@ const userRoutes = require('./routes/userRoutes');
 const kpiRoutes = require('./routes/kpiRoutes');
 const partRoutes = require('./routes/partRoutes');
 
+// Refuse to start without a signing secret, so tokens are never signed with an empty key
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+  console.error('JWT_SECRET is missing or shorter than 32 characters. Set it in backend/.env');
+  process.exit(1);
+}
+
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-// Enable CORS
+// Only allow the front-end origins listed in CORS_ORIGINS (comma separated)
+const allowedOrigins = (process.env.CORS_ORIGINS || 'http://localhost:5173')
+  .split(',')
+  .map((o) => o.trim())
+  .filter(Boolean);
+
 app.use(cors({
-  origin: '*', // For local/production flexibility. Adjust in production as needed.
+  origin: (origin, callback) => {
+    // Requests without an Origin header (curl, server-to-server) are allowed
+    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    return callback(null, false); // no CORS headers, so the browser blocks it
+  },
   methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));

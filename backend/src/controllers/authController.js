@@ -28,6 +28,11 @@ const login = async (req, res) => {
       return res.status(401).json({ error: 'Invalid username or password.' });
     }
 
+    // New accounts must be approved by an admin before they can sign in
+    if (user.role === 'PENDING') {
+      return res.status(403).json({ error: 'บัญชีนี้กำลังรอผู้ดูแลระบบอนุมัติ' });
+    }
+
     // Generate JWT token
     const token = jwt.sign(
       { id: user.id, username: user.username, role: user.role, name: user.name },
@@ -70,11 +75,11 @@ const register = async (req, res) => {
         username,
         password: hashedPassword,
         name,
-        role: 'USER', // Default role
+        role: 'PENDING', // Waits for admin approval before first login
       },
     });
 
-    return res.status(201).json({ message: 'User registered successfully.' });
+    return res.status(201).json({ message: 'Registered. Waiting for admin approval.' });
   } catch (error) {
     console.error('Register error:', error);
     return res.status(500).json({ error: 'An error occurred during registration.' });

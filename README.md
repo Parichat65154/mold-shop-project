@@ -33,7 +33,7 @@ A comprehensive full-stack web application designed for managing mold maintenanc
    ```bash
    cd backend
    npm install
-   # Create a .env file based on the environment variables needed
+   cp .env.example .env   # then set DATABASE_URL, a long random JWT_SECRET and CORS_ORIGINS
    npx prisma generate
    npx prisma db push
    npm run dev
@@ -45,6 +45,14 @@ A comprehensive full-stack web application designed for managing mold maintenanc
    # Create a .env file with VITE_API_URL=http://localhost:5000/api
    npm run dev
    ```
+
+## 🔒 Security notes
+- New sign-ups get the `PENDING` role and cannot log in until an admin changes their role in User Management.
+- To create the first admin, register once, then set that user's `role` to `ADMIN` with `npx prisma studio`.
+- The API refuses to start without a `JWT_SECRET` of at least 32 characters.
+- CORS only allows the origins listed in `CORS_ORIGINS`.
+- `/api/auth/login` and `/api/auth/register` allow 10 attempts per IP every 15 minutes.
+- Secrets live in `.env` files, which are git-ignored. See `.env.example` and `backend/.env.example`.
 
 ## 📜 License
 This project is for portfolio purposes.

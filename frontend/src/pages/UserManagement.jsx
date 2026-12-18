@@ -247,6 +247,7 @@ const UserManagement = ({ currentUser }) => {
               onChange={(e) => setFormData({ ...formData, role: e.target.value })}
               className="form-control"
             >
+              <option value="PENDING">Pending (รออนุมัติ เข้าระบบไม่ได้)</option>
               <option value="USER">User (สิทธิ์การเข้าถึงทั่วไป)</option>
               <option value="TECHNICIAN">Technician (ช่างซ่อมบำรุง)</option>
               <option value="ADMIN">Admin (สิทธิ์การเข้าถึงทั้งหมด)</option>
