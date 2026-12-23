@@ -2,6 +2,10 @@
 
 A comprehensive full-stack web application designed for managing mold maintenance, parts inventory, machine locations, and key performance indicators (KPIs).
 
+![Repair requests in Mold Setup](docs/repair-workflow.jpg)
+
+<sub>The screenshot shows the current version, used in the factory, with test data. This repository holds the first version; the current source is private.</sub>
+
 ## 🚀 Features
 - **Dashboard Overview:** Monitor equipment statuses, KPIs, and recent maintenance logs.
 - **Mold Management:** Track mold details, locations, and maintenance schedules.
@@ -27,7 +31,7 @@ A comprehensive full-stack web application designed for managing mold maintenanc
 ### Installation
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/mold-shop-project.git
+   git clone https://github.com/Parichat65154/mold-shop-project.git
    ```
 2. Setup Backend:
    ```bash
